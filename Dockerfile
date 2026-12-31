@@ -25,7 +25,7 @@ RUN \
     --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt update && \
-    apt install -y python3 uwsgi-plugin-python3 uwsgi python3-django python3-passlib python3-mysqldb
+    apt install -y python3 uwsgi-plugin-python3 uwsgi python3-django python3-passlib python3-mysqldb cron msmtp-mta
 
 # create user
 RUN useradd --user-group --system --create-home --home-dir $XORG_ROOT $XORG_USER
@@ -69,10 +69,10 @@ RUN django-admin compilemessages
 RUN django-admin collectstatic --noinput
 
 ############################################
-##########      App Image      ##########
+##########      Common Image      ##########
 ############################################
 
-FROM base
+FROM base AS base-compiled
 
 ARG XORG_PACKAGE_NAME
 ARG XORG_ROOT
@@ -93,7 +93,19 @@ ENV UWSGI_TOUCH_RELOAD=$XORG_ROOT/app/reload-uwsgi.touchme
 USER root
 # install global settings
 RUN mkdir /etc/$XORG_PACKAGE_NAME
-COPY ./settings.ini /etc/$XORG_PACKAGE_NAME/settings.ini
+COPY --exclude=example_settings.ini ./*.ini /etc/$XORG_PACKAGE_NAME
+COPY msmtprc /etc/msmtprc
+RUN chmod 600 /etc/msmtprc
+
+############################################
+##########        App Image       ##########
+############################################
+
+FROM base-compiled AS app
+
+ARG XORG_PACKAGE_NAME
+ARG XORG_ROOT
+ARG XORG_USER
 
 # uWSGI will listen on this port
 EXPOSE 8000
@@ -117,9 +129,33 @@ ENV UWSGI_ENV="DJANGO_SETTINGS_MODULE=${XORG_PACKAGE_NAME}.settings"
 ENV UWSGI_CHDIR=$XORG_ROOT
 
 # Deny invalid hosts before they get to Django (uncomment and change to your hostname(s)):
-ENV UWSGI_ROUTE_HOST="^(?!data\.m4x\.org$) break:400"
+ENV UWSGI_ROUTE_HOST="^(?!auth(?:-dev)?\.polytechnique\.org$) break:400"
 
 # Start uWSGI using system-installed package
 SHELL ["/bin/bash", "-c"]
 CMD django-admin migrate --noinput && \
     /usr/bin/uwsgi --show-config --plugin /usr/lib/uwsgi/plugins/python3_plugin.so
+
+############################################
+##########       CRON Image       ##########
+############################################
+
+FROM base-compiled AS cron
+
+ARG XORG_PACKAGE_NAME
+ARG XORG_ROOT
+ARG XORG_USER
+
+# cron config
+COPY crontab /etc/cron.d/${XORG_PACKAGE_NAME}
+RUN sed -i "s|\${XORG_PACKAGE_NAME}|${XORG_PACKAGE_NAME}|g" /etc/cron.d/${XORG_PACKAGE_NAME} \
+    && sed -i "s|\${XORG_ROOT}|${XORG_ROOT}|g" /etc/cron.d/${XORG_PACKAGE_NAME} \
+    && sed -i "s|\${XORG_USER}|${XORG_USER}|g" /etc/cron.d/${XORG_PACKAGE_NAME}
+RUN chmod 0644 /etc/cron.d/${XORG_PACKAGE_NAME} \
+    && crontab -u ${XORG_USER} /etc/cron.d/${XORG_PACKAGE_NAME} \
+    && chmod u+s /usr/sbin/cron
+# file to log cron as non root
+RUN touch /var/log/cron.log && chown ${XORG_USER}:${XORG_USER} /var/log/cron.log
+
+SHELL ["/bin/bash", "-c"]
+CMD cron & tail -f /var/log/cron.log
