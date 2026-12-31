@@ -69,7 +69,7 @@ In such a development environment, in order to use the test relying party:
 Configuring a production environment
 ------------------------------------
 
-On Debian, configure a web server (Apache, ngninx, etc.) to serve Django applications (using uwsgi, mod_wsgi, etc.) by reading the documents relevant to these systems. It is a good idea to use a dedicated Python virtual environment.
+On Debian, configure a web server (Apache, nginx, etc.) to serve Django applications (using uwsgi, mod_wsgi, etc.) by reading the documents relevant to these systems. It is a good idea to use a dedicated Python virtual environment.
 
 In order to configure the production application, copy ``example_settings.ini`` to ``local_settings.ini`` and edit this new file accordingly (DNS hostname, admin email address, database credentials, etc.). It is also possible to use environment variables to give some settings to the Django application (thanks to getconf_). It is then possible to initialize the database with::
 
