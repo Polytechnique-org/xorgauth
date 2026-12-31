@@ -20,6 +20,6 @@ htmlcov/
 MANIFEST
 
 # Settings
-local_settings.ini
-settings.ini
+*.ini
+!example_settings.ini
 platal.conf
