@@ -81,7 +81,7 @@ COPY --from=python-packages $XORG_ROOT $XORG_ROOT
 
 USER $XORG_USER
 # venv commands must take over
-ENV PATH=${XORG_ROOT}/venv/bin:$PATH
+ENV PATH=$XORG_ROOT/venv/bin:$PATH
 
 # now everything we do is from app
 WORKDIR $XORG_ROOT/app
@@ -147,15 +147,15 @@ ARG XORG_ROOT
 ARG XORG_USER
 
 # cron config
-COPY crontab /etc/cron.d/${XORG_PACKAGE_NAME}
-RUN sed -i "s|\${XORG_PACKAGE_NAME}|${XORG_PACKAGE_NAME}|g" /etc/cron.d/${XORG_PACKAGE_NAME} \
-    && sed -i "s|\${XORG_ROOT}|${XORG_ROOT}|g" /etc/cron.d/${XORG_PACKAGE_NAME} \
-    && sed -i "s|\${XORG_USER}|${XORG_USER}|g" /etc/cron.d/${XORG_PACKAGE_NAME}
-RUN chmod 0644 /etc/cron.d/${XORG_PACKAGE_NAME} \
-    && crontab -u ${XORG_USER} /etc/cron.d/${XORG_PACKAGE_NAME} \
+COPY crontab /etc/cron.d/$XORG_PACKAGE_NAME
+RUN sed -i "s|\${XORG_PACKAGE_NAME}|${XORG_PACKAGE_NAME}|g" /etc/cron.d/$XORG_PACKAGE_NAME \
+    && sed -i "s|\${XORG_ROOT}|${XORG_ROOT}|g" /etc/cron.d/$XORG_PACKAGE_NAME \
+    && sed -i "s|\${XORG_USER}|${XORG_USER}|g" /etc/cron.d/$XORG_PACKAGE_NAME
+RUN chmod 0644 /etc/cron.d/$XORG_PACKAGE_NAME \
+    && crontab -u $XORG_USER /etc/cron.d/$XORG_PACKAGE_NAME \
     && chmod u+s /usr/sbin/cron
 # file to log cron as non root
-RUN touch /var/log/cron.log && chown ${XORG_USER}:${XORG_USER} /var/log/cron.log
+RUN touch /var/log/cron.log && chown $XORG_USER:$XORG_USER /var/log/cron.log
 
 SHELL ["/bin/bash", "-c"]
 CMD cron & tail -f /var/log/cron.log
