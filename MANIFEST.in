@@ -11,4 +11,4 @@ recursive-include third_party *.po
 
 global-exclude *.py[cod] __pycache__ *.so .*.swp
 
-exclude Makefile example_* manage.py tox.ini Dockerfile docker-compose.yml
+exclude Makefile example_* manage.py tox.ini Dockerfile docker-compose.yml crontab msmtprc
