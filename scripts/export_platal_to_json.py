@@ -17,6 +17,7 @@ conf = configparser.ConfigParser()
 conf.read("platal.conf")
 db = MySQLdb.connect(
     host=conf["Core"]["dbhost"].strip('"'),
+    unix_socket=conf["Core"]["dbsocket"].strip('"'),
     user=conf["Core"]["dbuser"].strip('"'),
     password=conf["Core"]["dbpwd"].strip('"'),
     database=conf["Core"]["dbdb"].strip('"'),
