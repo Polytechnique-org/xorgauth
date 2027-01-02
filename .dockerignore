@@ -1,0 +1,11 @@
+Dockerfile
+Containerfile
+docker-compose.yml
+example_settings.ini
+.bash_history
+.cache
+.dockerignore
+.git
+.gitconfig
+.github
+.local
