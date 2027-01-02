@@ -79,7 +79,10 @@ FROM base AS base-compiled
 ARG XORG_PACKAGE_NAME
 ARG XORG_ROOT
 ARG XORG_USER
+
 COPY --from=python-packages $XORG_ROOT $XORG_ROOT
+# create a path which is not version dependent
+RUN ln -s $XORG_ROOT/venv/lib/$(python3 -c "import sys; print(f'python{sys.version_info.major}.{sys.version_info.minor}')")/site-packages $XORG_ROOT/venv/site-packages
 
 USER $XORG_USER
 # venv commands must take over
@@ -125,7 +128,7 @@ ENV UWSGI_VIRTUALENV=$XORG_ROOT/venv UWSGI_MODULE=$XORG_PACKAGE_NAME.wsgi:applic
 ENV UWSGI_WORKERS=2 UWSGI_THREADS=4
 
 # uWSGI static file serving configuration (customize or comment out if not needed):
-ENV UWSGI_STATIC_MAP="/static/=${XORG_ROOT}/app/static/" UWSGI_STATIC_EXPIRES_URI="/static/.*\.[a-f0-9]{12,}\.(css|js|png|jpg|jpeg|gif|ico|woff|ttf|otf|svg|scss|map|txt) 315360000"
+ENV UWSGI_STATIC_MAP="/static/=${XORG_ROOT}/venv/site-packages/static/" UWSGI_STATIC_EXPIRES_URI="/static/.*\.[a-f0-9]{12,}\.(css|js|png|jpg|jpeg|gif|ico|woff|ttf|otf|svg|scss|map|txt) 315360000"
 
 ENV UWSGI_ENV="DJANGO_SETTINGS_MODULE=${XORG_PACKAGE_NAME}.settings"
 ENV UWSGI_CHDIR=$XORG_ROOT
