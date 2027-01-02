@@ -27,5 +27,6 @@ platal.conf
 # Containers
 .bash_history
 .cache/
+.config/
 .gitconfig
 .local/
