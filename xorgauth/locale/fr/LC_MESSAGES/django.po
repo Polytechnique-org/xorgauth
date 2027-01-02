@@ -357,7 +357,7 @@ msgstr "Connexion"
 #: xorgauth/authgroupex/templates/authgroupex/login.html:16
 #: xorgauth/templates/registration/login.html:13
 msgid "Forgotten password?"
-msgstr "Mot de passe oublié ?"
+msgstr "Mot de passe oublié&nbsp;?"
 
 #: xorgauth/authgroupex/templates/authgroupex/login.html:17
 #: xorgauth/templates/faq.html:5 xorgauth/templates/profile.html:22
@@ -784,7 +784,7 @@ msgstr "Refuser"
 #: xorgauth/templates/profile.html:8
 #, python-format
 msgid "Hello %(username)s!"
-msgstr "Bonjour %(username)s!"
+msgstr "Bonjour %(username)s&nbsp;!"
 
 #: xorgauth/templates/profile.html:9
 msgid "Welcome to Polytechnique.org's authentication service."
@@ -955,7 +955,7 @@ msgstr "L'équipe Polytechnique.org"
 
 #: xorgauth/templates/registration/password_reset_form.html:4
 msgid "Reset password?"
-msgstr "Réinitialiser le mot de passe ?"
+msgstr "Réinitialiser le mot de passe&nbsp;?"
 
 #: xorgauth/templates/registration/password_reset_subject.txt:2
 msgid "Polytechnique.org password reset"

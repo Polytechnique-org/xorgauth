@@ -38,8 +38,8 @@
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <button type="submit" class="nav-link"
-                            style="background: none; border: none; padding: 0; cursor: pointer;">{% trans 'Log out'
-                            %}</button>
+                            style="background: none; border: none; padding: 0; cursor: pointer;">{% trans 'Log out'%}
+                        </button>
                     </form>
                 </li>
                 {% else %}
