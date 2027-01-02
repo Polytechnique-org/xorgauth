@@ -23,3 +23,9 @@ MANIFEST
 *.ini
 !example_settings.ini
 platal.conf
+
+# Containers
+.bash_history
+.cache/
+.gitconfig
+.local/
