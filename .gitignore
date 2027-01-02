@@ -8,6 +8,7 @@
 dev/
 /static/
 /.tox/
+venv/
 
 # Build-related files
 doc/_build/
@@ -19,5 +20,13 @@ htmlcov/
 MANIFEST
 
 # Settings
-local_settings.ini
+*.ini
+!example_settings.ini
 platal.conf
+
+# Containers
+.bash_history
+.cache/
+.config/
+.gitconfig
+.local/

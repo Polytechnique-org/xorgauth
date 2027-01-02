@@ -1,0 +1,3 @@
+# Sync with x5dat every 15 mins
+SHELL=/bin/bash
+*/15 * * * * ${XORG_USER} cd ${XORG_ROOT}/app/scripts && source ${XORG_ROOT}/venv/bin/activate && ./do_export_import.sh >> /var/log/cron.log 2>&1

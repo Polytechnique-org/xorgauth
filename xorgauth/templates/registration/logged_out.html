@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% load bootstrap3 i18n %}
+{% load django_bootstrap5 i18n %}
 
 {% block content %}
 
-<p>{% trans "Thanks for spending some quality time with the Web site today." %}</p>
+<p>{% translate "Thanks for spending some quality time with the Web site today." %}</p>
 
-<p><a href="{% url 'login' %}">{% trans 'Log in again' %}</a></p>
+<p><a href="{% url 'login' %}">{% translate 'Log in again' %}</a></p>
 
 {% endblock %}
