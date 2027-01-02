@@ -57,7 +57,7 @@ RUN python3 -m venv --system-site-packages venv
 ENV PATH=$XORG_ROOT/venv/bin:$PATH
 
 # copy this django app
-COPY --chown=$XORG_USER: --exclude=Dockerfile --exclude=docker-compose.yml --exclude=*.ini . app
+COPY --chown=$XORG_USER: --exclude=*.ini . app
 
 # install deps
 RUN pip install ./app
@@ -93,7 +93,7 @@ ENV UWSGI_TOUCH_RELOAD=$XORG_ROOT/app/reload-uwsgi.touchme
 USER root
 # install global settings
 RUN mkdir /etc/$XORG_PACKAGE_NAME
-COPY --exclude=example_settings.ini ./*.ini /etc/$XORG_PACKAGE_NAME
+COPY ./*.ini /etc/$XORG_PACKAGE_NAME
 COPY msmtprc /etc/msmtprc
 RUN chmod 600 /etc/msmtprc
 
