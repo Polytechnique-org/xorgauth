@@ -10,6 +10,7 @@ ARG XORG_USER=xorg
 FROM debian:$DEBIAN_VERSION-slim AS base
 
 ARG DEBIAN_VERSION
+ARG XORG_PACKAGE_NAME
 ARG XORG_ROOT
 ARG XORG_USER
 
@@ -40,6 +41,7 @@ WORKDIR $XORG_ROOT
 
 FROM base AS python-packages
 
+ARG XORG_ROOT
 ARG XORG_USER
 
 RUN \
@@ -93,7 +95,7 @@ ENV UWSGI_TOUCH_RELOAD=$XORG_ROOT/app/reload-uwsgi.touchme
 USER root
 # install global settings
 RUN mkdir /etc/$XORG_PACKAGE_NAME
-COPY ./*.ini /etc/$XORG_PACKAGE_NAME
+COPY --chown=$XORG_USER: ./*.ini /etc/$XORG_PACKAGE_NAME
 COPY msmtprc /etc/msmtprc
 RUN chmod 600 /etc/msmtprc
 
