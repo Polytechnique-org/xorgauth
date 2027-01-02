@@ -17,7 +17,7 @@ c.save()
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <title>{% trans 'OIDC Relying Party' %}</title>
+    <title>{% translate 'OIDC Relying Party' %}</title>
 
     {% bootstrap_css %}
     {% bootstrap_javascript %}
@@ -33,17 +33,17 @@ c.save()
     </center>
     {% if dev_accounts %}
     <div class="container">
-        <p>{% trans 'Development accounts (password is "password"):' %}</p>
+        <p>{% translate 'Development accounts (password is "password"):' %}</p>
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th>{% trans 'Human-readable ID' %}</th>
-                    <th>{% trans 'AX ID' %}</th>
-                    <th>{% trans 'Type' %}</th>
-                    <th>{% trans 'Study year' %}</th>
-                    <th>{% trans 'Admin' %}</th>
-                    <th>{% trans 'Email' %}</th>
-                    <th>{% trans 'Groups' %}</th>
+                    <th>{% translate 'Human-readable ID' %}</th>
+                    <th>{% translate 'AX ID' %}</th>
+                    <th>{% translate 'Type' %}</th>
+                    <th>{% translate 'Study year' %}</th>
+                    <th>{% translate 'Admin' %}</th>
+                    <th>{% translate 'Email' %}</th>
+                    <th>{% translate 'Groups' %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -55,7 +55,7 @@ c.save()
                     <td>{{ account.type }}</td>
                     <td>{% if account.promo %}{{ account.promo }}{% else %}<span
                             style="font-style: italic;">None</span>{% endif %}</td>
-                    <td>{% if account.is_admin %}{% trans 'admin' %}{% endif %}</td>
+                    <td>{% if account.is_admin %}{% translate 'admin' %}{% endif %}</td>
                     <td>{{ account.email }}</td>
                     <td>{{ account.groups.keys | join:", " }}</td>
                 </tr>

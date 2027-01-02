@@ -5,32 +5,32 @@
 
 {% bootstrap_messages %}
 
-<h2>{% trans "List of consents given to web sites" %}</h2>
+<h2>{% translate "List of consents given to web sites" %}</h2>
 
 <table class="table table-striped">
     <thead>
         <tr>
-            <th scope="col">{% trans 'Client name' %}</th>
-            <th scope="col">{% trans 'Authorized scopes' %}</th>
-            <th scope="col">{% trans 'Expiration date' %}</th>
+            <th scope="col">{% translate 'Client name' %}</th>
+            <th scope="col">{% translate 'Authorized scopes' %}</th>
+            <th scope="col">{% translate 'Expiration date' %}</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-    {% for consent in consents %}
-    <tr>
-        <td>{{ consent.client.name }}</td>
-        <td>{{ consent.scope }}</td>
-        <td>{{ consent.expires_at }}</td>
-        <td>
-            <form action="{{ request.path }}" method="POST">
-                {% csrf_token %}
-                <input type="hidden" name="revoke" value="{{ consent.client.client_id }}" />
-                <input type="submit" value="{% trans "Revoke" %}" class="btn btn-secondary btn-sm" />
-            </form>
-        </td>
-    </tr>
-    {% endfor %}
+        {% for consent in consents %}
+        <tr>
+            <td>{{ consent.client.name }}</td>
+            <td>{{ consent.scope }}</td>
+            <td>{{ consent.expires_at }}</td>
+            <td>
+                <form action="{{ request.path }}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="revoke" value="{{ consent.client.client_id }}" />
+                    <input type="submit" value="{% translate " Revoke" %}" class="btn btn-secondary btn-sm" />
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
     </tbody>
 </table>
 

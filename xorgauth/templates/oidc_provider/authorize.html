@@ -5,19 +5,25 @@
 
 <div class="row">
     <div class="col-md-6 offset-md-3">
-        <h2>{% trans 'Request for Permission' %}</h2>
-        <p class="lead">{% blocktrans with clientname=client.name %}Client <i>{{ clientname }}</i> would like to access this information of you.{% endblocktrans %} </p>
+        <h2>{% translate 'Request for Permission' %}</h2>
+        <p class="lead">{% blocktranslate with clientname=client.name %}Client <i>{{ clientname }}</i> would like
+            to access
+            this information of you.{% endblocktranslate %} </p>
         <form method="post" action="{% url 'oidc_provider:authorize' %}">
             {% csrf_token %}
             {{ hidden_inputs }}
-            <ul>
+            <ul class="mb-4">
                 {% for scope in scopes %}
-                <li><strong>{{ scope.name }}</strong> <br><i class="text-muted">{{ scope.description }}</i></li>
+                <li class="mb-2">
+                    <strong>{{ scope.name }}</strong><br>
+                    <i class="text-body-secondary">{{ scope.description }}</i>
+                </li>
                 {% endfor %}
             </ul>
-            <br>
-            <input type="submit" class="btn btn-primary btn-block" name="allow"  value="{% trans 'Accept' %}" />
-            <input type="submit" class="btn btn-secondary btn-block btn-sm" value="{% trans 'Decline' %}" />
+            <div class="d-grid gap-2">
+                <input type="submit" class="btn btn-primary" name="allow" value="{% translate 'Accept' %}">
+                <input type="submit" class="btn btn-secondary btn-sm" value="{% translate 'Decline' %}">
+            </div>
         </form>
     </div>
 </div>

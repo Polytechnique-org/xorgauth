@@ -13,7 +13,7 @@
     <link rel="icon" href="{% static 'favicon.png' %}" type="image/png">
     <link rel="apple-touch-icon" href="{% static 'favicon.png' %}" type="image/png">
 
-    <title>{% trans 'Polytechnique.org' %}</title>
+    <title>{% translate 'Polytechnique.org' %}</title>
 
     <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
@@ -28,22 +28,22 @@
             <div class="navbar-header">
                 <a class="navbar-brand" href="/">
                     <img src="{% static 'logo-xorg.png' %}" style="height: 2em;">
-                    {% trans 'Polytechnique.org' %}
+                    {% translate 'Polytechnique.org' %}
                 </a>
             </div>
             <ul class="nav navbar-nav d-flex flex-row justify-content-end">
                 {% if user.is_authenticated %}
-                <li class="nav-item active"><a class="nav-link" href="{% url 'profile' %}">{{ user.fullname }}</a></li>
-                <li class="nav-item" style="padding-left: 10px;">
-                    <form method="post" action="{% url 'logout' %}">
+                <li class="nav-item"><a class="nav-link active" href="{% url 'profile' %}">{{ user.fullname }}</a></li>
+                <li class="nav-item ps-2">
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
                         {% csrf_token %}
-                        <button type="submit" class="nav-link"
-                            style="background: none; border: none; padding: 0; cursor: pointer;">{% trans 'Log out'%}
+                        <button type="submit" class="nav-link btn btn-link px-2">
+                            {% translate 'Log out'%}
                         </button>
                     </form>
                 </li>
                 {% else %}
-                <li class="nav-item"><a class="nav-link pe-4" href="{% url 'login' %}">{% trans 'Log in' %}</a></li>
+                <li class="nav-item"><a class="nav-link pe-4" href="{% url 'login' %}">{% translate 'Log in' %}</a></li>
                 {% endif %}
                 {% with "navbar-form d-none d-sm-block" as extra_classes %}
                 {% include "./language_selection.html" %}
@@ -56,7 +56,7 @@
         {% if MAINTENANCE %}
         <div class="alert alert-warning">
             <a href="#" class="close" data-dismiss="alert">&times;</a>
-            {% trans '<strong>Warning!</strong> Due to a maintenance operation, some features on this website are
+            {% translate '<strong>Warning!</strong> Due to a maintenance operation, some features on this website are
             currently disabled. No data will be saved and the password change page is temporarily disabled.' %}
         </div>
         {% endif %}
